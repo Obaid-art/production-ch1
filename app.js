@@ -1,8 +1,8 @@
 /* app.js — a guided lesson on Chapter 1. Fatima says one short thing at a time, the picture goes to it, and only the
    part she is talking about is named. Every number comes from physics.js. Questions are for reinforcement only:
    whatever is picked, the right answer and the reason are shown. */
-import * as P from './physics.js?v=5';
-import { createScene } from './scene.js?v=5';
+import * as P from './physics.js?v=11';
+import { createScene } from './scene.js?v=11';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const R = String.raw, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -65,12 +65,12 @@ lab('reservoir', 'Reservoir', 'porous rock holding the oil', DOWN, [10, 30]); la
 lab('brk', 'Break in the drawing', 'thousands of feet are left out', RIGHT, [20, 50, 90]); lab('drain', 'What this well drains', 'out to radius r<sub>e</sub>', ['al', 'l', 'a', 'bl'], [26, 60, 100, 150]);
 lab('height', 'Height h', '53 ft of reservoir', ['r', 'ar', 'br'], [30, 70]);
 lab('casing', 'Casing', 'steel pipe lining the hole', RIGHT, [60, 100, 150]); lab('cement', 'Cement', 'seals the casing to the rock', LEFT, [60, 100, 150]); lab('tubing', 'Tubing', 'the oil goes up inside it', LEFT, [70, 110, 160]);
-lab('packer', 'Packer', 'seals tubing to casing', RIGHT, [70, 110, 160]); lab('perf', 'Perforations', 'holes through casing and cement', ['r', 'br', 'ar'], [60, 100, 150]); lab('nearwell', 'Zone near the well', '', ['l', 'bl', 'al'], [50, 90, 140]);
-lab('tree', 'Wellhead', 'valves that control the well', ['l', 'al', 'a'], [50, 90, 140]); lab('flowline', 'Flowline', '', ['a', 'ar', 'al'], [40, 80]); lab('separator', 'Separator', '', ['a', 'ar', 'al'], [50, 90, 130]);
+lab('packer', 'Packer', 'seals tubing to casing', RIGHT, [70, 110, 160]); lab('perf', 'Perforations', 'holes through casing and cement', ['r', 'br', 'ar'], [60, 100, 150]); lab('nearwell', 'Zone near the well', '', ['l', 'bl', 'al'], [70, 110, 160]);
+lab('tree', 'Wellhead', 'valves that control the well', ['ar', 'a', 'r', 'al'], [60, 100, 150]); lab('flowline', 'Flowline', '', ['a', 'ar', 'al'], [40, 80]); lab('separator', 'Separator', '', ['a', 'ar', 'al'], [50, 90, 130]);
 lab('gasLayer', 'Gas', 'on top', ['a', 'al', 'ar'], [70, 110, 150]); lab('oilLayer', 'Oil', 'in the middle', ['b', 'br', 'r'], [90, 130, 170]); lab('waterLayer', 'Water', 'at the bottom', ['bl', 'b', 'l'], [90, 130, 170]);
 lab('gas', 'Gas line', '', ['a', 'ar', 'al'], [30, 60]); lab('oilout', 'Oil, to the tank', '', ['b', 'br', 'bl'], [50, 90]); lab('water', 'Water', 'put back into the ground', ['b', 'bl', 'l'], [50, 90, 130]); lab('tank', 'Stock tank', '', ['al', 'l', 'a'], [50, 90, 130]);
-lab('grain', 'Grain of sand', '', ['a', 'ar', 'al'], [50, 90, 140]); lab('oil', 'Oil', 'in the body of the pores', ['r', 'br', 'ar'], [60, 110, 160], () => S.hc === 'oil');
-lab('waterS', 'Water', 'on the grains', ['l', 'bl', 'al'], [60, 110, 160]); lab('gasS', 'Gas', '', ['a', 'ar', 'al'], [60, 110, 160], () => S.hc === 'gas' || S.Sg > 0);
+lab('grain', 'Grain of sand', 'cut through', ['l', 'al', 'bl'], [120, 170, 230]); lab('oil', 'Oil', 'in the space between grains', ['b', 'br', 'bl'], [110, 160, 220], () => S.hc === 'oil');
+lab('waterS', 'Water', 'a coat on every grain', ['r', 'ar', 'br'], [130, 180, 240]); lab('gasS', 'Gas', '', ['a', 'ar', 'al'], [120, 170, 230], () => S.hc === 'gas' || S.Sg > 0);
 stage.keepouts(() => { const fr = $('#labels').getBoundingClientRect(), out = []; $$('.bar > *').forEach(e => { const r = e.getBoundingClientRect(); if (r.width) out.push({ x0: r.left - fr.left, y0: r.top - fr.top, x1: r.right - fr.left, y1: r.bottom - fr.top }); }); return out; });
 let lastKey = '', lastChip = '';
 stage.onUpdate((dt) => {
@@ -83,7 +83,7 @@ stage.onUpdate((dt) => {
     it.line.style.opacity = it.dot.style.opacity = it.a;
   }
   if (S.mode === 'field') { const dd = dt * 0.25; S.t += dd; S.produced += S.q * dd; }                     // the picture runs a quarter of a day each second
-  const chip = S.mode === 'field' ? `<b>${fmt(S.q)} STB/d</b> · day ${fmt(S.t, 1)} · ${fmt(S.produced)} STB produced` : 'A thin slice of the rock, magnified';
+  const chip = S.mode === 'field' ? `<b>${fmt(S.q)} STB/d</b> · day ${fmt(S.t, 1)} · ${fmt(S.produced)} STB produced` : 'A block of the reservoir rock, magnified';
   if (chip !== lastChip) { lastChip = chip; $('#chip').innerHTML = chip; }
   if (SC.sample.key !== lastKey) { lastKey = SC.sample.key; painters.forEach(f => f()); }
 });
@@ -109,8 +109,8 @@ const add = (html, bind) => { if (bind) binders.push(bind); return html; };
 function refresh() { derive(); S.Sg = S.fluid === 'pressure' ? gasAt(S.pres) : S.Sg; painters.forEach(f => f()); }
 const snap = (v, step) => +(Math.round(v / step) * step).toFixed(6);
 const SL = {
-  phi: { label: `${t('porosity', 'Porosity')}, φ`, unit: '', min: 0.05, max: 0.35, step: 0.01, dec: 2, get: () => S.phi, set: v => S.phi = v },
-  Sw: { label: `${t('sw', 'Water saturation')}, S<sub>w</sub>`, unit: '', min: 0.1, max: 0.8, step: 0.01, dec: 2, get: () => S.Sw, set: v => S.Sw = v },
+  phi: { label: `${t('porosity', 'Porosity')}, φ`, unit: '', min: 0.1, max: 0.35, step: 0.01, dec: 2, get: () => S.phi, set: v => S.phi = v },
+  Sw: { label: `${t('sw', 'Water saturation')}, S<sub>w</sub>`, unit: '', min: 0.1, max: 0.6, step: 0.01, dec: 2, get: () => S.Sw, set: v => S.Sw = v },
   acres: { label: 'Area drained, A', unit: 'acres', min: 40, max: 640, step: 40, dec: 0, get: () => S.acres, set: v => S.acres = v },
   pres: { label: 'Pressure in the rock', unit: 'psi', min: 500, max: A.pi, step: 1, nudge: 50, dec: 0, get: () => S.pres, set: v => S.pres = v },
   pwf: { label: `Pressure in the well, p<sub>wf</sub>`, unit: 'psi', min: A.pb, max: P.WELL.pe, step: 1, nudge: 25, dec: 0, get: () => S.pwf, set: v => S.pwf = v },
@@ -200,11 +200,11 @@ const LESSON = [
         ['At the refinery', false, ' Transport and refining come after the system this book studies.']]) }
   ] },
   { name: 'In the rock', ref: '§1-2.1 · Eqs. 1-1 to 1-3 · Appendix A', beats: [
-    { view: 'sample', labels: ['grain'], say: 'This is a thin slice of the reservoir rock, magnified. It is grains of sand packed together.' },
+    { view: 'sample', labels: ['grain'], say: 'This is a small block of the reservoir rock, magnified, with one corner sawn off. It is grains of sand packed together. Drag it round.' },
     { view: 'sample', labels: ['oil'], say: `The gaps between the grains are the pores. ${t('porosity', 'Porosity')} is the share of the rock that is pore. Ours is 0.19. Change it and watch the grains.`,
-      body: () => wEq(() => R`\varphi=\dfrac{V_p}{V_b}=\dfrac{\text{pore volume}}{\text{total volume}}`) + wSlider('phi') + wFact('Open share of this picture, counted point by point', () => fmt(SC.sample.measured, 3)) },
+      body: () => wEq(() => R`\varphi=\dfrac{V_p}{V_b}=\dfrac{\text{pore volume}}{\text{total volume}}`) + wSlider('phi') + wFact('Open space in this block, counted', () => fmt(SC.sample.open || 0, 3), () => 'Counted on a grid of 27,000 points: the share that falls outside every grain.') },
     { view: 'sample', labels: ['waterS', 'oil'], say: `Oil never has the pores to itself. Water is always there, and in most rocks it clings to the grains. Its share of the pore space is the ${t('sw', 'water saturation')}. Ours is 0.34.`,
-      body: () => wSlider('Sw') + wNote('Water takes the places nearest the grains. Oil has what is left.') },
+      body: () => wSlider('Sw') + wNote('On the sawn face: the blue rim round each grain is the water. The dark liquid between is the oil.') },
     { view: 'sample', labels: [], say: 'So how much of the rock is oil? The porosity, times the part of the pores that is not water.',
       body: () => wEq(() => R`\varphi\,(1-S_w)=${fmt(S.phi, 2)}\,(1-${fmt(S.Sw, 2)})`) + wFact('Oil, as a share of the whole rock', () => fmt(S.phi * (1 - S.Sw), 3)) + wSlider('phi') + wSlider('Sw') },
     { view: 'reservoir', labels: ['drain', 'height'], say: 'Now the whole reservoir. This well drains an area A of a layer h thick. Change the area.',
@@ -313,7 +313,7 @@ const LESSON = [
 // ---------- moving through the lesson ----------
 $('#steps').innerHTML = LESSON.map((s, i) => `<button data-s="${i}"><b>${i + 1}</b>${s.name}</button>`).join('');
 $('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.s, 0); });
-const FOOT = `<div class="foot">Text, equations and data: Economides, Hill, Ehlig-Economides and Zhu, <i>Petroleum Production Systems</i>, 2nd edition, Chapter 1, with the well of Appendix A as used in Example 2-1.<br><br>About the picture: it is not to scale. The well is drawn far wider than life, the break leaves out thousands of feet, and the drained rock is drawn much smaller than 640 acres. The oil drops move at a speed that is proportional to the rate and to 1/r, as radial flow requires, but they are slowed down; the picture runs a quarter of a day each second. Rock textures: Poly Haven (CC0).</div>`;
+const FOOT = `<div class="foot">Text, equations and data: Economides, Hill, Ehlig-Economides and Zhu, <i>Petroleum Production Systems</i>, 2nd edition, Chapter 1, with the well of Appendix A as used in Example 2-1.<br><br>About the picture: it is not to scale. The well is drawn far wider than life, the break leaves out thousands of feet, and the drained rock is drawn much smaller than 640 acres. The streaks of oil move at a speed proportional to the rate and to 1/r, as radial flow requires, but slowed down; the picture runs a quarter of a day each second. In the rock block the open space is measured by counting points of a grid; the grains are sized until it equals the stated porosity, and the water coat until it holds the stated share of the pores. Rock textures: Poly Haven (CC0).</div>`;
 function go(sec, beat) {
   const changed = sec !== S.sec; S.sec = sec; S.beat = beat; if (changed) bookValues();
   const s = LESSON[sec], b = s.beats[beat], n = s.beats.length, last = beat === n - 1, end = last && sec === LESSON.length - 1; binders = []; painters = []; uid = 0;

@@ -29,7 +29,8 @@ the equations of the chapter.
 
 - `physics.js` the equations. `check.mjs` the checks.
 - `scene.js` the 3D picture: a block of the earth with its front half removed, the drained part of the reservoir left in front
-  as a see-through body, the well, the surface equipment, and a magnified thin slice of the rock.
+  as a faint body of sandstone with the oil streaming through it, the well with its couplings, packer, perforations and
+  cement, the wellhead, separator and tank, and a magnified block of the rock itself.
 - `app.js` the lesson (`LESSON`: parts, each a list of lines with a view, the labels to show, what Fatima says, and what goes
   on the panel). `kit.js` stage, camera and label placement. `parts.js` wellhead and tank models.
 
@@ -38,7 +39,9 @@ the equations of the chapter.
 - Every number on the panel is computed from the equations.
 - The oil drops move with speed proportional to the rate and to 1/r, which is what steady radial flow of a liquid requires
   (r² falls at a steady rate). They are slowed down.
-- In the rock slice, the open area equals the porosity, counted point by point; water occupies the stated share of the pores,
-  nearest the grains. The amount of gas drawn below the bubble point is not computed, and the page says so.
+- The rock is a 3D block of sand grains of unequal size with one corner sawn off. Its open space is measured by counting the
+  points of a 30 x 30 x 30 grid that fall outside every grain; the grains are sized until that equals the porosity, and the
+  water coat until the space left for oil is porosity times (1 - S_w). The amount of gas drawn below the bubble point is not
+  computed, and the page says so.
 - The picture is not to scale; the foot of every panel says how.
 - The phase diagram is redrawn after Fig. 1-3 to show the regions; it is not for reading values.
