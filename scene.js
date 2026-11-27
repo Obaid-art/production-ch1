@@ -5,8 +5,8 @@
    A second picture is a block of the rock itself, magnified: sand grains, the water on them, the oil between them.
    The drawing is not to scale: see the foot of the page. */
 import * as THREE from 'three';
-import { createStage, clamp } from './kit.js?v=11';
-import { makeParts } from './parts.js?v=11';
+import { createStage, clamp } from './kit.js?v=14';
+import { makeParts } from './parts.js?v=14';
 
 const HDR = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/equirectangular/royal_esplanade_1k.hdr';
 const G = 10, YU = 7.3, YL = 6.7, YCAP = 4.6, YRES = 2.4, YB = 0.7, XW = 11.5, ZD = 4.6, ZF = 6.3, RE = 5.6;
@@ -211,9 +211,9 @@ export function createScene(canvas, labelBox, S) {
   };
   const fx = (x, y, z) => { const v = new THREE.Vector3(x, y, z); return () => v; };
   const anchors = {
-    reservoir: fx(-6.2, 3.5, 0), cap: fx(-6.2, 5.6, 0), base: fx(-6.2, 1.2, 0), brk: fx(5.0, 7.0, 0), drain: () => new THREE.Vector3(RE * (S.vA || 1) * Math.cos(0.5), YCAP, RE * (S.vA || 1) * Math.sin(0.5)), height: fx(3.2, 3.5, 0.02),
+    reservoir: fx(-3.4, 3.5, 0), cap: fx(-3.4, 5.6, 0), base: fx(-3.4, 1.5, 0), brk: fx(5.0, 7.0, 0), drain: () => new THREE.Vector3(RE * (S.vA || 1) * Math.cos(0.5), YCAP, RE * (S.vA || 1) * Math.sin(0.5)), height: fx(3.2, 3.5, 0.02),
     casing: fx(RC, 4.75, 0.05), tubing: fx(0, 8.2, RT), packer: fx(RC * 0.9, YPACK, 0.12), perf: fx(0.75, 3.63, 0.55), cement: fx(-(RC + RH) / 2, 5.0, 0.01), nearwell: fx(-1.35, 3.1, 0.6),
-    tree: fx(0, G + 1.5, 0.3), flowline: fx(2.3, G + 1.95, -0.45), separator: fx(SX, SY + SR, SZ + 0.2), gas: fx(SX + 1.5, SY + SR + 1.08, SZ - 0.3), tank: fx(8.7, G + 2.2, -1.2), water: fx(SX + 0.2, G + 0.13, -0.65), oilout: fx(6.1, G + 0.16, -0.9),
+    tree: fx(0.62, G + 1.86, 0.32), flowline: fx(2.3, G + 1.95, -0.45), separator: fx(SX, SY + SR, SZ + 0.2), gas: fx(SX + 1.5, SY + SR + 1.08, SZ - 0.3), tank: fx(8.7, G + 2.2, -1.2), water: fx(SX + 0.2, G + 0.13, -0.65), oilout: fx(6.1, G + 0.16, -0.9),
     gasLayer: fx(SX + 0.1, SY + SR * 0.55, SZ + SR * 0.8), oilLayer: fx(SX + 0.5, SY - SR * 0.12, SZ + SR * 0.95), waterLayer: fx(SX - 0.3, SY - SR * 0.68, SZ + SR * 0.72),
     grain: () => sample.pts.grain, oil: () => sample.pts.oil, waterS: () => sample.pts.water, gasS: () => sample.pts.gas
   };

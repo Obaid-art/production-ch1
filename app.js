@@ -1,8 +1,8 @@
 /* app.js — a guided lesson on Chapter 1. Fatima says one short thing at a time, the picture goes to it, and only the
    part she is talking about is named. Every number comes from physics.js. Questions are for reinforcement only:
    whatever is picked, the right answer and the reason are shown. */
-import * as P from './physics.js?v=11';
-import { createScene } from './scene.js?v=11';
+import * as P from './physics.js?v=14';
+import { createScene } from './scene.js?v=14';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const R = String.raw, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -54,7 +54,9 @@ document.addEventListener('click', (e) => {
 
 // ---------- labels: only the ones the current line of the lesson names ----------
 const fadeEls = [$('#gl'), $('#labels'), $('#lead')], L = {}, lead = $('#lead'), NS = 'http://www.w3.org/2000/svg';
+const NARROW = matchMedia('(max-width: 980px)').matches;   // on a phone the names are short and may sit on any side, close to the part
 function lab(key, name, sub, order, gaps, also) {
+  if (NARROW) { order = (order || []).concat(['a', 'b', 'r', 'l', 'ar', 'al', 'br', 'bl']).filter((c, i, l) => l.indexOf(c) === i); gaps = [12, 26, 44, 66, 92, 124]; }
   const it = stage.label({ name, html: name + (sub ? `<small>${sub}</small>` : ''), pos: SC.anchors[key], order: order || ['r', 'l', 'ar', 'al', 'br', 'bl'], gaps: gaps || [30, 64, 104, 150, 210], alpha: () => it.a, optional: true });
   it.a = 0; it.show = () => S.labels.includes(key) && (!also || also()); it.line = document.createElementNS(NS, 'line'); it.dot = document.createElementNS(NS, 'circle');
   it.line.setAttribute('stroke', '#121A26'); it.line.setAttribute('stroke-width', '1.2'); it.dot.setAttribute('r', '3.4'); it.dot.setAttribute('fill', '#fff'); it.dot.setAttribute('stroke', '#121A26'); it.dot.setAttribute('stroke-width', '1.5');
@@ -66,7 +68,7 @@ lab('brk', 'Break in the drawing', 'thousands of feet are left out', RIGHT, [20,
 lab('height', 'Height h', '53 ft of reservoir', ['r', 'ar', 'br'], [30, 70]);
 lab('casing', 'Casing', 'steel pipe lining the hole', RIGHT, [60, 100, 150]); lab('cement', 'Cement', 'seals the casing to the rock', LEFT, [60, 100, 150]); lab('tubing', 'Tubing', 'the oil goes up inside it', LEFT, [70, 110, 160]);
 lab('packer', 'Packer', 'seals tubing to casing', RIGHT, [70, 110, 160]); lab('perf', 'Perforations', 'holes through casing and cement', ['r', 'br', 'ar'], [60, 100, 150]); lab('nearwell', 'Zone near the well', '', ['l', 'bl', 'al'], [70, 110, 160]);
-lab('tree', 'Wellhead', 'valves that control the well', ['ar', 'a', 'r', 'al'], [60, 100, 150]); lab('flowline', 'Flowline', '', ['a', 'ar', 'al'], [40, 80]); lab('separator', 'Separator', '', ['a', 'ar', 'al'], [50, 90, 130]);
+lab('tree', 'Wellhead', 'valves that control the well', ['al', 'a', 'l', 'bl'], [60, 100, 150]); lab('flowline', 'Flowline', '', ['a', 'ar', 'b', 'br', 'al'], [40, 80, 120]); lab('separator', 'Separator', '', ['a', 'ar', 'al'], [50, 90, 130]);
 lab('gasLayer', 'Gas', 'on top', ['a', 'al', 'ar'], [70, 110, 150]); lab('oilLayer', 'Oil', 'in the middle', ['b', 'br', 'r'], [90, 130, 170]); lab('waterLayer', 'Water', 'at the bottom', ['bl', 'b', 'l'], [90, 130, 170]);
 lab('gas', 'Gas line', '', ['a', 'ar', 'al'], [30, 60]); lab('oilout', 'Oil, to the tank', '', ['b', 'br', 'bl'], [50, 90]); lab('water', 'Water', 'put back into the ground', ['b', 'bl', 'l'], [50, 90, 130]); lab('tank', 'Stock tank', '', ['al', 'l', 'a'], [50, 90, 130]);
 lab('grain', 'Grain of sand', 'cut through', ['l', 'al', 'bl'], [120, 170, 230]); lab('oil', 'Oil', 'in the space between grains', ['b', 'br', 'bl'], [110, 160, 220], () => S.hc === 'oil');
